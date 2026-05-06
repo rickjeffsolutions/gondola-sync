@@ -1,0 +1,148 @@
+# gondola-sync .gitignore
+# started this file at like 11pm, it is now god knows when
+# Kjell keeps committing his .env files. KJELL. STOP.
+
+# OS junk
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# editor stuff
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+*.sublime-workspace
+# не трогай .editorconfig — там важные настройки
+
+# python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+dist/
+build/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+
+# node (Henrik added a dashboard nobody asked for)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
+.next/
+out/
+
+# secrets — THIS IS THE IMPORTANT SECTION
+# Fatima rotat ed the stripe key twice this month because of this. TWICE.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+# except the dummy test cert, that one is fine
+!certs/test-dummy.crt
+
+# THE THREE COPIES OF THE PROD CERT THAT SHALL NOT BE NAMED
+certs/prod/
+certs/gondolasync-prod*.crt
+certs/gondolasync-prod*.key
+gondola_prod_cert_FINAL.pem
+gondola_prod_cert_FINAL_v2.pem
+gondola_prod_cert_FINAL_USE_THIS_ONE.pem
+
+# secrets kjell hardcoded (see CR-2291, still open, probably forever)
+config/secrets*.yaml
+config/secrets*.json
+*_credentials.json
+service_account*.json
+*.token
+auth_token.txt
+
+# shoebox CSVs — these are from before we had a real database
+# Marta scanned them in 2019, bless her heart
+# TODO: figure out which ones are still legally required to keep (#441)
+data/legacy/
+data/shoebox/
+inspections_backup_*.csv
+bull_wheel_log_200*.csv
+bull_wheel_log_201*.csv
+gondola_runs_export_*.csv
+*_marta_copy.csv
+*_DO_NOT_DELETE.csv
+# 위의 파일들 절대 지우지 말 것 — Marta가 원본 가지고 있음
+
+# logs
+logs/
+*.log
+*.log.*
+log_*.txt
+
+# compliance export artifacts (these can get huge, never commit)
+exports/
+reports/generated/
+audits/tmp/
+*.compliance_export
+*.audit_bundle
+
+# DB stuff
+*.sqlite
+*.sqlite3
+*.db
+dump.rdb
+postgres_backup_*.sql
+# the one from march 14 specifically, don't ask
+postgres_backup_2024-03-14*.sql
+
+# docker local overrides
+docker-compose.override.yml
+docker-compose.local.yml
+
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+crash.log
+
+# misc garbage that somehow ends up here every time
+*.bak
+*.tmp
+*.temp
+tmp/
+temp/
+scratch/
+wip/
+Untitled*.py
+test_test_test*.py
+# why do i have 4 files called "final_script.py"
+final_script.py
+final_script_2.py
+final_script_ACTUAL.py
+final_script_kjell_version.py
